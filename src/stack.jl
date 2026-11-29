@@ -170,3 +170,12 @@ false
 ```
 """
 Base.:(==)(x::Stack, y::Stack) = x.store == y.store
+
+const _stack_hashseed = UInt === UInt64 ? 0x7c3f61a9e48390b7 : 0x61a9e483
+function Base.hash(x::Stack, h::UInt)
+    h += _stack_hashseed
+    for (i, v) in enumerate(x)
+        h += i * hash(v)
+    end
+    return h
+end

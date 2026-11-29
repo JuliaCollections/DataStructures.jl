@@ -98,3 +98,12 @@ Iterators.reverse(q::Queue) = Iterators.reverse(q.store)
 Verify if queues `x` and `y` are equivalent in their contents.
 """
 Base.:(==)(x::Queue, y::Queue) = x.store == y.store
+
+const _queue_hashseed = UInt === UInt64 ? 0x24f5ac7735aaed19 : 0x24f5ac77
+function Base.hash(x::Queue, h::UInt)
+    h += _queue_hashseed
+    for (i, v) in enumerate(x)
+        h += i * hash(v)
+    end
+    return h
+end

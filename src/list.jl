@@ -21,6 +21,18 @@ tail(x::Cons) = x.tail
 Base.:(==)(x::Nil, y::Nil) = true
 Base.:(==)(x::Cons, y::Cons) = (x.head == y.head) && (x.tail == y.tail)
 
+const _nil_hashseed = UInt === UInt64 ? 0x0f8c7d6e5b4a3928 : 0x0f8c7d6e
+Base.hash(x::Nil, h::UInt) = h + _nil_hashseed
+
+const _cons_hashseed = UInt === UInt64 ? 0x6b9d0f31e57c24a9 : 0x6b9d0f31
+function Base.hash(x::Cons, h::UInt)
+    h += _cons_hashseed
+    for (i, v) in enumerate(x)
+        h += i * hash(v)
+    end
+    return h
+end
+
 function Base.show(io::IO, l::LinkedList{T}) where T
     if isa(l,Nil)
         if T === Any

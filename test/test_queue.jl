@@ -62,6 +62,25 @@
         end
     end
 
+    @testset "hash" begin
+        a = Queue{Int}()
+        b = Queue{Int}()
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        push!(a, 1)
+        push!(b, 1)
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        c = Queue{Int}()
+        push!(c, 2)
+        @test !isequal(a, c)
+        @test hash(a) != hash(c)
+    end
+
     @testset "emptyness" begin
         s = Queue{Int}()
         push!(s, 1)
