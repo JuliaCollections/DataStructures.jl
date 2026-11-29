@@ -291,6 +291,16 @@ function Base.isequal(m1::SortedMultiDict{K, D, Ord},
     end
 end
 
+const _sortedmultidict_hashseed = UInt === UInt64 ? 0xaf45d92c17e83b61 : 0xaf45d92c
+function Base.hash(m::SortedMultiDict, h::UInt)
+    h += _sortedmultidict_hashseed
+    h += hash(orderobject(m))
+    for (i, v) in enumerate(m)
+        h += i * hash(v)
+    end
+    return h
+end
+
 
 function mergetwo!(m::SortedMultiDict{K,D,Ord}, iterable) where {K,D,Ord <: Ordering}
     for (k,v) in iterable

@@ -66,6 +66,15 @@ function Base.:(==)(l1::MutableLinkedList{T}, l2::MutableLinkedList{T}) where T
     return true
 end
 
+const _mutablelinkedlist_hashseed = UInt === UInt64 ? 0x9d7b57c3132cb765 : 0x9d7b57c3
+function Base.hash(l::MutableLinkedList, h::UInt)
+    h += _mutablelinkedlist_hashseed
+    for (i, v) in enumerate(l)
+        h += i * hash(v)
+    end
+    return h
+end
+
 function Base.map(f::Base.Callable, l::MutableLinkedList{T}) where T
     if isempty(l) && f isa Function
         S = Core.Compiler.return_type(f, Tuple{T})
