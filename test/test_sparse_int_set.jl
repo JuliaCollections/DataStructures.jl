@@ -167,6 +167,10 @@ import DataStructures: SparseIntSet, IntSet
         @test SparseIntSet(2:2:10) <= SparseIntSet(2:2:10)
     end
     @testset "zip" begin
+        a2 = SparseIntSet([1, 2])
+        @test eltype(zip(a2, a2)) === Tuple{Int, Int}
+        @test typeof(collect(zip(a2, a2))) === Vector{Tuple{Int, Int}}
+
     	a = SparseIntSet([1,2,3,5, 6, 9, 12, 24])
     	b = SparseIntSet([6, 12, 24, 1000, 2000, 3000])
     	c = SparseIntSet(2:2:100)

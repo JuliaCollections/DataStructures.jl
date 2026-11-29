@@ -95,6 +95,8 @@
 
         @test arr == [i for i in Iterators.reverse(stk)]
         @test reverse(arr) == [i for i in stk]
+        @test eltype(Iterators.reverse(stk)) === Int
+        @test typeof(collect(Iterators.reverse(stk))) === Vector{Int}
         @test first(Iterators.reverse(stk)) === last(stk)
         @test last(Iterators.reverse(stk)) === first(stk)
         @test length(Iterators.reverse(stk)) === length(stk)

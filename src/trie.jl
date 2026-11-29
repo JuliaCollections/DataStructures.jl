@@ -97,9 +97,9 @@ end
 # and i is the index of the current character of the string.
 # The indexing is potentially confusing;
 # see the comments and implementation below for details.
-struct TrieIterator
-    t::Trie
-    str
+struct TrieIterator{T<:Trie,S}
+    t::T
+    str::S
 end
 
 # At the start, there is no previous iteration,
@@ -119,7 +119,9 @@ function Base.iterate(it::TrieIterator, (t, i) = (it.t, 0))
 end
 
 partial_path(t::Trie, str) = TrieIterator(t, str)
-Base.IteratorSize(::Type{TrieIterator}) = Base.SizeUnknown()
+
+Base.eltype(::Type{TrieIterator{T,S}}) where {T,S} = T
+Base.IteratorSize(::Type{<:TrieIterator}) = Base.SizeUnknown()
 
 """
     find_prefixes(t::Trie, str)
