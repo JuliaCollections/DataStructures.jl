@@ -47,6 +47,27 @@ function Base.getindex(t::Trie, key)
     throw(KeyError("key not found: $key"))
 end
 
+function Base.delete!(t::T, key) where T<:Trie
+    subtries_on_path = Tuple{eltype(key), T}[]
+    current = t
+    # walk down the trie through key's elements
+    for c in key
+        child = get(current.children, c, nothing)
+        isnothing(child) && return t
+        push!(subtries_on_path, (c, current))
+        current = child
+    end
+    current.is_key || return t # if key is not actually a key in t, do nothing
+    current.is_key = false # deleting current, so it's no longer a key
+    # walk back up, deleting each c of key as long as its not a(n other) key
+    while !isempty(subtries_on_path) && !current.is_key && isempty(current.children)
+        c, parent = pop!(subtries_on_path)
+        delete!(parent.children, c)
+        current = parent
+    end
+    return t
+end
+
 function subtrie(t::Trie, prefix)
     node = t
     for char in prefix
