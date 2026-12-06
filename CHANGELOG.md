@@ -17,6 +17,7 @@ Starting from version 0.19.0, CHANGELOG.md is managed in a format that follows <
 
 ## Fixed
  - # Fixed #1001: `empty` on a `DefaultDictBase` threw a `MethodError`
+ - # Fixed #1000: `collect` returned `Vector{Any}` for `Iterators.reverse(::Stack)`, `zip(::SparseIntSet...)` and `partial_path(::Trie, ...)`
 
 [0.19.7]
 ====================

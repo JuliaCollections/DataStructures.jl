@@ -39,6 +39,8 @@
         @test collect(partial_path(t, "robb")) == [t0, t1, t2, t3]
         @test collect(partial_path(t, "ro")) == [t0, t1, t2]
         @test collect(partial_path(t, "roa")) == [t0, t1, t2]
+        @test eltype(partial_path(t, "rob")) === Trie{Char, Int}
+        @test collect(partial_path(t, "rob")) isa Vector{Trie{Char, Int}}
     end
 
     @testset "partial_path iterator non-ascii" begin

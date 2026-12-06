@@ -223,6 +223,9 @@ end
 
 Base.length(it::ZippedSparseIntSetIterator) = length(it.shortest_set)
 
+Base.eltype(::Type{<:ZippedSparseIntSetIterator{VT}}) where {VT} =
+    NTuple{length(VT.parameters), Int}
+
 # we know it is not in_excluded, as there are no excluded
 @inline in_excluded(id, it::ZippedSparseIntSetIterator{VT,Tuple{}}) where {VT} = false
 

@@ -98,6 +98,8 @@
         @test first(Iterators.reverse(stk)) === last(stk)
         @test last(Iterators.reverse(stk)) === first(stk)
         @test length(Iterators.reverse(stk)) === length(stk)
+        @test eltype(Iterators.reverse(stk)) === Int
+        @test collect(Iterators.reverse(stk)) isa Vector{Int}
     end
 
 end # @testset Stack

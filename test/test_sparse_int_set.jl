@@ -184,6 +184,9 @@ import DataStructures: SparseIntSet, IntSet
 	    	s1 += a.packed[ia] + b.packed[ib] + c.packed[ic] + d.packed[id]
 	    end
 	    @test s1 == 4*24
+        @test eltype(zip(a, b)) === NTuple{2, Int}
+        @test eltype(zip(a, b, c, d, e)) === NTuple{5, Int}
+        @test collect(zip(a, b)) isa Vector{NTuple{2, Int}}
 	end
         if VERSION >= v"1.1"
             @test zip() isa Iterators.Zip  # issue 621
