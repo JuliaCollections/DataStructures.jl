@@ -120,6 +120,7 @@ end
 
 partial_path(t::Trie, str) = TrieIterator(t, str)
 Base.IteratorSize(::Type{TrieIterator}) = Base.SizeUnknown()
+Base.eltype(it::TrieIterator) = typeof(it.t)
 
 """
     find_prefixes(t::Trie, str)
