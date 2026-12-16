@@ -34,6 +34,8 @@
         t1 = t0.children['r']
         t2 = t1.children['o']
         t3 = t2.children['b']
+        @test eltype(partial_path(t, "rob")) === Trie{Char,Int}
+        @test typeof(collect(partial_path(t, "rob"))) === Vector{Trie{Char,Int}}
         @test collect(partial_path(t, "b")) == [t0]
         @test collect(partial_path(t, "rob")) == [t0, t1, t2, t3]
         @test collect(partial_path(t, "robb")) == [t0, t1, t2, t3]

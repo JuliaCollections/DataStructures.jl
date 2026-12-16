@@ -136,6 +136,8 @@ struct DequeIterator{T}
     d::Deque{T}
 end
 
+Base.eltype(::Type{DequeIterator{T}}) where {T} = T
+
 Base.last(di::DequeIterator) = last(di.d)
 
 function Base.iterate(di::DequeIterator{T}, (cb, i) = (di.d.head, di.d.head.front)) where T
