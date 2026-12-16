@@ -87,7 +87,7 @@ and _c_ denotes the time needed to compare two keys.
 ### `SortedDict` constructors
 
 ```@docs
-SortedDict{K,V,Ord}(o::Ord=Forward) where {K, V, Ord <: Ordering}
+SortedDict{K,V,Ord}(o::Ord) where {K, V, Ord <: Ordering}
 SortedDict(o::Ord=Forward) where {Ord <: Ordering}
 SortedDict(iter, o::Ord=Forward) where {Ord <: Ordering}
 SortedDict(ps::Pair...)
@@ -98,7 +98,7 @@ SortedDict{K,V}(::Val{true}, iterable) where {K,V}
 ### `SortedMultiDict` constructors
 
 ```@docs
-SortedMultiDict{K,V,Ord}(o::Ord=Forward) where {K, V, Ord <: Ordering}
+SortedMultiDict{K,V,Ord}(o::Ord) where {K, V, Ord <: Ordering}
 SortedMultiDict(o::Ord=Forward) where {Ord <: Ordering}
 SortedMultiDict(ps::Pair...)
 SortedMultiDict(iter, o::Ord=Forward) where {Ord <: Ordering}
@@ -107,7 +107,7 @@ SortedMultiDict{K,V}(::Val{true}, iterable) where {K,V}
 
 ### `SortedSet` constructors
 ```@docs
-SortedSet{K,Ord}(o::Ord=Forward) where {K, Ord<:Ordering}
+SortedSet{K,Ord}(o::Ord) where {K, Ord<:Ordering}
 SortedSet(o::Ord=Forward) where {Ord <: Ordering}
 SortedSet(o::Ordering, iter)
 SortedSet{K}(::Val{true}, iterable) where {K}

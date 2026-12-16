@@ -2048,6 +2048,37 @@ end
     @test testTokens()
     @test testSortedAllocs()
 
+    @testset "Empty sorted container ordering defaults" begin
+        for (container, entries, ordered_keys) in (
+            (SortedSet{String}, ("b", "a", "c"), identity),
+            (SortedDict{String,Int}, ("b" => 2, "a" => 1, "c" => 3), keys),
+            (SortedMultiDict{String,Int}, ("b" => 2, "a" => 1, "c" => 3), keys),
+        )
+            @testset "$(nameof(container))" begin
+                @test begin
+                    collection = container{typeof(Reverse)}()
+                    initially_empty = isempty(collection)
+                    foreach(entry -> push!(collection, entry), entries)
+                    initially_empty && orderobject(collection) === Reverse &&
+                        collect(ordered_keys(collection)) == ["c", "b", "a"]
+                end
+                @test orderobject(container{ForwardOrdering}()) === Forward
+                @test orderobject(container{Ordering}()) === Forward
+                @test orderobject(container()) === Forward
+                @test orderobject(container{CaseInsensitive}()) === CaseInsensitive()
+                @test_throws ArgumentError container{ForBack}()
+                for (order, expected) in ((ForBack(true), ["a", "b", "c"]),
+                                          (ForBack(false), ["c", "b", "a"]))
+                    collection = container{ForBack}(order)
+                    @test isempty(collection)
+                    @test orderobject(collection) === order
+                    foreach(entry -> push!(collection, entry), entries)
+                    @test collect(ordered_keys(collection)) == expected
+                end
+            end
+        end
+    end
+
 
     # test all the errors of sorted containers
     m = SortedDict(Dict("a" => 6, "bb" => 9))

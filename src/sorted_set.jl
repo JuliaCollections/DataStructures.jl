@@ -7,16 +7,20 @@ end
 
 
 """
-    SortedSet{K,Ord}(o::Ord=Forward) where {K, Ord<:Ordering}
+    SortedSet{K,Ord}() where {K, Ord<:Ordering}
+    SortedSet{K,Ord}(o::Ord) where {K, Ord<:Ordering}
     SortedSet{K,Ord}(o::Ord, iter) where {K, Ord<:Ordering}
 
-Construct a SortedSet of eltype `K`using from elements
-produced by  iterable `iter` (e.g., an
-array) and ordering object `o`.  Running time: O(*cn* log *n*)
-where *n* is the length of iterable.
+Construct a `SortedSet` of element type `K` from the iterable `iter` using
+ordering object `o`. The set is empty when `iter` is omitted. When `o` is
+omitted, use `Forward` if it is of type `Ord`, or the sole instance of `Ord`
+if it is a singleton type. Otherwise, supply `o` explicitly.
+Running time is O(*cn* log *n*), where *n* is the length of `iter`.
 """
-SortedSet{K,Ord}(o::Ord=Forward) where{K,Ord<:Ordering} =
+SortedSet{K,Ord}(o::Ord) where{K,Ord<:Ordering} =
     SortedSet{K,Ord}(BalancedTree23{K,Nothing,Ord}(o))
+
+SortedSet{K,Ord}() where {K,Ord<:Ordering} = SortedSet{K,Ord}(_default_ordering(Ord))
 
 function SortedSet{K,Ord}(o::Ord, iter) where {K,Ord<:Ordering}
     sorted_set = SortedSet{K,Ord}(BalancedTree23{K,Nothing,Ord}(o))

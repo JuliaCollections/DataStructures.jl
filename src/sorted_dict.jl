@@ -7,17 +7,21 @@ end
 
 
 """
-    SortedDict{K,V,Ord}(o::Ord=Forward) where {K, V, Ord <: Ordering}
+    SortedDict{K,V,Ord}() where {K, V, Ord <: Ordering}
+    SortedDict{K,V,Ord}(o::Ord) where {K, V, Ord <: Ordering}
     SortedDict{K,V,Ord}(o::Ord, kv) where {K, V, Ord <: Ordering}
 
-Construct a `SortedDict` with key type `K` and value type
-`V` with `o` ordering from an iterable `kv`.  The iterable should
-generate either `Pair{K,V}` or `Tuple{K,V}`.  If omitted, then
-the SortedDict is initially empty.  Time: O(*cn* log *n*) where
-*n* is the length of the iterable.
+Construct a `SortedDict` with key type `K`, value type `V`, and ordering
+object `o`. The iterable `kv` should generate `Pair{K,V}` or `Tuple{K,V}`.
+The dictionary is empty when `kv` is omitted. When `o` is omitted, use
+`Forward` if it is of type `Ord`, or the sole instance of `Ord` if it is a
+singleton type. Otherwise, supply `o` explicitly.
+Running time is O(*cn* log *n*), where *n* is the length of `kv`.
 """
-SortedDict{K,D,Ord}(o::Ord=Forward) where {K, D, Ord <: Ordering} =
+SortedDict{K,D,Ord}(o::Ord) where {K, D, Ord <: Ordering} =
     SortedDict{K,D,Ord}(BalancedTree23{K,D,Ord}(o))
+
+SortedDict{K,D,Ord}() where {K,D,Ord<:Ordering} = SortedDict{K,D,Ord}(_default_ordering(Ord))
 
 function SortedDict{K,D,Ord}(o::Ord, kv) where {K, D, Ord <: Ordering}
     s = SortedDict{K,D,Ord}(BalancedTree23{K,D,Ord}(o))
