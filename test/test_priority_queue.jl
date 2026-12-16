@@ -198,6 +198,16 @@ import Base.Order.Reverse
             test_issorted!(pq, priorities)
         end
 
+        @testset "setindex! returns the priority queue" begin
+            pq = PriorityQueue(:first => 2, :second => 3)
+            @test setindex!(pq, 4, :new) === pq
+            @test setindex!(pq, 1, :new) === pq
+            @test first(pq) == (:new => 1)
+            @test setindex!(pq, 5, :new) === pq
+            @test pq[:new] == 5
+            @test [popfirst!(pq) for _ in 1:3] == [:first => 2, :second => 3, :new => 5]
+        end
+
         @testset "enqueing via assign" begin
             pq = PriorityQueue()
             for (k, v) in priorities
