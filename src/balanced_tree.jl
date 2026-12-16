@@ -144,6 +144,12 @@ mutable struct BalancedTree23{K, D, Ord <: Ordering}
     end
 end
 
+function _default_ordering(::Type{Ord}) where {Ord<:Ordering}
+    Forward isa Ord && return Forward
+    Base.issingletontype(Ord) && return Ord.instance
+    throw(ArgumentError("supply an ordering object of type $Ord"))
+end
+
 
 ## Function cmp2 checks a tree node with two children
 ## against a given key, and returns 1 if the given key is

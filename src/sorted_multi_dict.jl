@@ -7,15 +7,21 @@ mutable struct SortedMultiDict{K, D, Ord <: Ordering}
 end
 
 """
-    SortedMultiDict{K,V,Ord}(o::Ord=Forward) where {K, V, Ord <: Ordering}
+    SortedMultiDict{K,V,Ord}() where {K, V, Ord <: Ordering}
+    SortedMultiDict{K,V,Ord}(o::Ord) where {K, V, Ord <: Ordering}
     SortedMultiDict{K,V,Ord}(o::Ord, iterable) where {K, V, Ord <: Ordering}
 
-Construct a sorted multidict in which type parameters are
-explicitly listed; ordering object is explicitly specified. 
-Time: O(*cn* log *n*)
+Construct a `SortedMultiDict` with key type `K`, value type `V`, and ordering
+object `o`. The dictionary is empty when `iterable` is omitted. When `o` is
+omitted, use `Forward` if it is of type `Ord`, or the sole instance of `Ord`
+if it is a singleton type. Otherwise, supply `o` explicitly.
+Running time is O(*cn* log *n*), where *n* is the length of `iterable`.
 """
-SortedMultiDict{K,D,Ord}(o::Ord=Forward) where {K,D,Ord<:Ordering} =
+SortedMultiDict{K,D,Ord}(o::Ord) where {K,D,Ord<:Ordering} =
     SortedMultiDict{K,D,Ord}(BalancedTree23{K,D,Ord}(o))
+
+SortedMultiDict{K,D,Ord}() where {K,D,Ord<:Ordering} =
+    SortedMultiDict{K,D,Ord}(_default_ordering(Ord))
 
 function SortedMultiDict{K,D,Ord}(o::Ord, kv) where {K,D,Ord<:Ordering}
     smd = SortedMultiDict{K,D,Ord}(BalancedTree23{K,D,Ord}(o))
