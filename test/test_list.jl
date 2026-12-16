@@ -121,4 +121,25 @@
         @test isa(l12, Cons{Float64})
     end
 
+    @testset "hash" begin
+        a = list([1])
+        b = list([1])
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        n1 = nil(Int)
+        n2 = nil(Float64)
+        @test isequal(n1, n2)
+        @test hash(n1) == hash(n2)
+        @test length(Set([n1, n2])) == 1
+
+        @test isequal(list(1), list(1.0))
+        @test hash(list(1)) == hash(list(1.0))
+
+        c = list(2)
+        @test !isequal(list(1), c)
+        @test hash(list(1)) != hash(c)
+    end
+
 end # @testset LinkedList

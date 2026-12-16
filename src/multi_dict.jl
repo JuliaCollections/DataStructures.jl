@@ -44,6 +44,9 @@ Base.sizehint!(d::MultiDict, sz::Integer) = (sizehint!(d.d, sz); d)
 Base.copy(d::MultiDict) = MultiDict(d)
 Base.empty(d::MultiDict{K,V}) where {K,V} = MultiDict{K,V}()
 Base.:(==)(d1::MultiDict, d2::MultiDict) = d1.d == d2.d
+
+const _multidict_hashseed = UInt === UInt64 ? 0x4e6f8d2a91bc53f7 : 0x4e6f8d2a
+Base.hash(d::MultiDict, h::UInt) = hash(d.d, h + _multidict_hashseed)
 Base.delete!(d::MultiDict, key) = (delete!(d.d, key); d)
 Base.empty!(d::MultiDict) = (empty!(d.d); d)
 

@@ -59,6 +59,25 @@
         end
     end
 
+    @testset "hash" begin
+        a = Stack{Int}()
+        b = Stack{Int}()
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        push!(a, 1)
+        push!(b, 1)
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        c = Stack{Int}()
+        push!(c, 2)
+        @test !isequal(a, c)
+        @test hash(a) != hash(c)
+    end
+
     @testset "empty!" begin
         s = Stack{Int}(1)
         push!(s, 10)

@@ -166,6 +166,24 @@
         end
     end
 
+    @testset "hash" begin
+        a = MutableLinkedList{Int}(1)
+        b = MutableLinkedList{Int}(1)
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        a = MutableLinkedList{Int}()
+        b = MutableLinkedList{Int}()
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        c = MutableLinkedList{Int}(2)
+        @test !isequal(MutableLinkedList{Int}(1), c)
+        @test hash(MutableLinkedList{Int}(1)) != hash(c)
+    end
+
     @testset "random operations" begin
         l = MutableLinkedList{Int}()
         r = Int[]

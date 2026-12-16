@@ -110,6 +110,24 @@
         end
     end
 
+    @testset "hash" begin
+        a = MultiDict(1 => 2)
+        b = MultiDict(1 => 2)
+        @test isequal(a, b)
+        @test hash(a) == hash(b)
+        @test length(Set([a, b])) == 1
+
+        c = MultiDict(1 => 2, 3 => 4)
+        d = MultiDict(3 => 4, 1 => 2)
+        @test isequal(c, d)
+        @test hash(c) == hash(d)
+        @test length(Set([c, d])) == 1
+
+        e = MultiDict(1 => 3)
+        @test !isequal(a, e)
+        @test hash(a) != hash(e)
+    end
+
     @testset "special functions: count, enumerateall" begin
         #not appending arrays to one array, using array of arrays
         d = MultiDict{Char,Array{Int,1}}()
