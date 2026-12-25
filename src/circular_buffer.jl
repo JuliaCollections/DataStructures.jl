@@ -163,6 +163,23 @@ function Base.append!(cb::CircularBuffer, datavec::AbstractVector)
 end
 
 """
+    append!(cb::CircularBuffer, iter)
+
+Push each item of `iter` to the back and overwrite front if full.
+"""
+function Base.append!(cb::CircularBuffer, iter)
+    # Before Julia 1.11, the method in Base for any `AbstractVector` calls `resize!`,
+    # which sets the capacity of a `CircularBuffer`, not its length
+    for data in iter
+        push!(cb, data)
+    end
+    return cb
+end
+
+# Since Julia 1.11, the method in Base for any `AbstractVector{Any}` calls `resize!`, too
+Base.push!(cb::CircularBuffer, items...) = append!(cb, items)
+
+"""
     fill!(cb::CircularBuffer, data)
 
 Grows the buffer up-to capacity, and fills it entirely.
