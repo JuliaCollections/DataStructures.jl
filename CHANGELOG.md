@@ -17,6 +17,7 @@ Starting from version 0.19.0, CHANGELOG.md is managed in a format that follows <
 
 ## Fixed
  - # Fixed #1001: `empty` on a `DefaultDictBase` threw a `MethodError`
+ - `append!(cb::CircularBuffer, iter)` with an `iter` that is not an `AbstractVector`, and `push!(cb, a, b)`, lost items and changed the capacity on Julia 1.10 and older. On newer versions, `push!(cb, a, b)` still did so for a `CircularBuffer{Any}`
 
 [0.19.7]
 ====================

@@ -165,6 +165,29 @@
         end
     end
 
+    # both types, because Base has a method of `push!` only for `Any`
+    @testset "append! something that is not a vector, push! many: $T" for T in (Int, Any)
+        for items in ((4, 5), (i for i in 4:5), [4 5])
+            cb = CircularBuffer{T}(4)
+            append!(cb, 1:3)
+            append!(cb, items)
+            @test cb == 2:5 && capacity(cb) == 4
+        end
+        cb = CircularBuffer{T}(4)
+        append!(cb, 1:3)
+        push!(cb, 4, 5)
+        @test cb == 2:5 && capacity(cb) == 4
+        append!(cb, Tuple(4:20))  # more than it can hold
+        @test cb == 17:20 && capacity(cb) == 4
+        push!(cb, 1:6...)
+        @test cb == 3:6 && capacity(cb) == 4
+        cb = CircularBuffer{T}(4)
+        append!(cb, ())
+        @test isempty(cb) && capacity(cb) == 4
+        push!(cb, ()...)
+        @test isempty(cb) && capacity(cb) == 4
+    end
+
     @testset "Issue 754" begin
         cb = CircularBuffer{Int}(5)
         @test size(cb) == (0,)
