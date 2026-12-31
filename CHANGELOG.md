@@ -17,6 +17,7 @@ Starting from version 0.19.0, CHANGELOG.md is managed in a format that follows <
 
 ## Fixed
  - # Fixed #1001: `empty` on a `DefaultDictBase` threw a `MethodError`
+ - # Fixed #610: `convert` between types in the same default-dictionary family now preserves the default and stored entries
 
 [0.19.7]
 ====================
