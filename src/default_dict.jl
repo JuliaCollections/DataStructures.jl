@@ -202,6 +202,14 @@ for _Dict in [:Dict, :OrderedDict]
         $DefaultDict{K,V}(default::F, pairs...; kwargs...) where {K,V,F} = $DefaultDict{K,V,F}(default, $_Dict{K,V}(pairs...); kwargs...)
         $DefaultDict{K,V}(default::F, d::AbstractDict; kwargs...) where {K,V,F} = $DefaultDict{K,V,F}(default, $_Dict{K,V}(d); kwargs...)
 
+        Base.convert(::Type{$DefaultDict{K,V}}, d::$DefaultDict{K1,V1,F}) where {K,V,K1,V1,F} =
+            convert($DefaultDict{K,V,F}, d)
+
+        function Base.convert(::Type{$DefaultDict{K,V,F}}, d::$DefaultDict{K1,V1,F}) where {K,V,K1,V1,F}
+            d isa $DefaultDict{K,V,F} && return d
+            return $DefaultDict{K,V,F}(d.d.default, convert($_Dict{K,V}, d.d.d); passkey=d.d.passkey)
+        end
+
         ## Functions
 
         # Most functions are simply delegated to the wrapped DefaultDictBase object

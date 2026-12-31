@@ -26,6 +26,12 @@ DefaultOrderedDict{KeyType, ValueType}(default) # create a DefaultOrderedDict wi
 All constructors also take a `passkey::Bool=false` keyword argument which determines whether to pass along the `key`
 argument when calling the default function. It has no effect when the key is just a value.
 
+To convert the key and value types of an existing default dictionary, use
+`convert(DefaultDict{K,V}, d)` or `convert(DefaultOrderedDict{K,V}, d)` with a
+source of the same dictionary family. The default value or function and the
+`passkey` setting are preserved. Stored entries are converted as for the
+underlying `Dict` or `OrderedDict`.
+
 Examples using `DefaultDict`:
 
 ```@setup DataStructures

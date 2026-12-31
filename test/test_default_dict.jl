@@ -23,6 +23,45 @@ import DataStructures: DefaultDictBase, OrderedDict
         @test e[1] == "1"
     end
 
+    @testset "Conversion preserves the default and entries" begin
+        for D in (DefaultDict, DefaultOrderedDict)
+            d = D(() -> Ref(2))
+            converted = convert(D{Int,Ref}, d)
+            @test converted isa D{Int,Ref}
+            @test converted.d.default === d.d.default
+            @test converted[1][] == 2
+            @test isempty(d)
+            @test convert(D{Int,Ref}, converted) === converted
+            @test convert(D, converted) === converted
+            @test convert(typeof(converted), converted) === converted
+            fully_typed = convert(typeof(converted), d)
+            @test fully_typed[2][] == 2
+            @test fully_typed.d.default === d.d.default
+
+            d = D{Any,Any}(length; passkey=true)
+            d["b"] = 7
+            d["a"] = 9
+            converted = convert(D{String,Float64}, d)
+            @test converted["b"] === 7.0
+            @test converted["a"] === 9.0
+            if D === DefaultOrderedDict
+                @test collect(keys(converted)) == ["b", "a"]
+            end
+            @test converted["xyz"] === 3.0
+            @test !haskey(d, "xyz")
+            @test length(d) == 2
+
+            d = D{Int,Int}(0, 2^24 => 1, (2^24+1) => 2)
+            if D === DefaultOrderedDict
+                @test_throws ErrorException convert(D{Float32,Int}, d)
+            else
+                @test_throws Union{ArgumentError,TypeError} convert(D{Float32,Int}, d)
+            end
+            @test length(d) == 2
+            @test convert(D{Float64,Int}, d)[1.0] == 0
+        end
+    end
+
     @testset "DefaultDict" begin
         @testset "construction" begin
             @test_throws ArgumentError DefaultDict()
