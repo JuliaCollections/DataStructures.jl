@@ -218,6 +218,42 @@ import DataStructures: DefaultDictBase, OrderedDict
             @test isa(DefaultOrderedDict(0.0, [(1, 1.0)]), DefaultOrderedDict{Int, Float64, Float64})
         end
 
+        @testset "merge preserves order (issue #758)" begin
+            d = DefaultOrderedDict(0, "z" => 1, "c" => 2, "b" => 3)
+            d2 = DefaultOrderedDict(0, "f" => 4, "c" => 5)
+            merged = merge(d, d2)
+            @test merged isa OrderedDict{String,Int}
+            @test collect(merged) == ["z" => 1, "c" => 5, "b" => 3, "f" => 4]
+            @test collect(d) == ["z" => 1, "c" => 2, "b" => 3]
+            @test collect(d2) == ["f" => 4, "c" => 5]
+
+            # Mixed dictionary types and value promotion, in the order visited.
+            d3 = OrderedDict("c" => 1.5, "q" => 2.5)
+            mixed = merge(d, d2, d3)
+            @test mixed isa OrderedDict{String,Float64}
+            @test collect(mixed) == ["z" => 1.0, "c" => 1.5, "b" => 3.0, "f" => 4.0, "q" => 2.5]
+
+            # A single argument still returns an independent, plain dictionary.
+            single = merge(d)
+            @test single isa OrderedDict{String,Int}
+            @test collect(single) == collect(d)
+            single["z"] = 9
+            @test d["z"] == 1
+
+            empty_d = DefaultOrderedDict{String,Int}(0)
+            @test merge(empty_d) isa OrderedDict{String,Int}
+            @test isempty(merge(empty_d))
+            @test collect(merge(empty_d, d)) == collect(d)
+            unordered = merge(DefaultDict(0, d), d2)
+            @test unordered isa Dict{String,Int}
+            @test unordered == merged
+
+            # A merge visits stored pairs, without invoking a default factory.
+            factory_d = DefaultOrderedDict(k -> error("unexpected default"), "x" => 1; passkey=true)
+            @test collect(merge(factory_d, d2)) == ["x" => 1, "f" => 4, "c" => 5]
+            @test_throws KeyError merge(factory_d)["missing"]
+        end
+
         @testset "issue #216" begin
             @test DataStructures.isordered(DefaultOrderedDict{Int, String})
         end
