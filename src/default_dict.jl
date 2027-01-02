@@ -258,6 +258,9 @@ end
 
 OrderedCollections.isordered(::Type{T}) where {T<:DefaultOrderedDict} = true
 
+# Retain iteration order without introducing a default for the merged dictionary.
+Base.merge(d::DefaultOrderedDict, others::AbstractDict...) = merge(d.d.d, others...)
+
 ## This should be uncommented to provide a DefaultSortedDict
 
 # struct DefaultSortedDict{K,V,F} <: AbstractDict{K,V}
